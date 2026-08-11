@@ -21,6 +21,7 @@ lint:
 	for playbook in provisioners/ansible/playbooks/*.yaml; do \
 		ANSIBLE_LIBRARY=conf/ansible/library ansible-playbook -vvv $$playbook --syntax-check; \
 	done
+	actionlint -shellcheck= .github/workflows/*.yaml
 
 package: stage
 	tar \
